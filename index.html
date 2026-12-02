@@ -3388,6 +3388,22 @@ body {
 .tile-press-group img {
     -webkit-user-drag: none;
 }
+  /* =========================================
+   RADIO / TOUCH-NAVIGATION
+========================================= */
+
+.tile-radio .andere-stack,
+.tile-radio .andere-entry,
+.tile-radio .andere-entry-image,
+.tile-radio .andere-entry-info {
+    touch-action: auto;
+}
+
+.tile-radio .andere-entry-image {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
 </style>
 </head>
 
@@ -5137,8 +5153,13 @@ const radioAudio =
 
 if (radioCard && radioAudio) {
 
-    radioCard.addEventListener("click", () => {
-
+    radioCard.addEventListener("click", (event) => {
+        // Nach horizontalem Wischen kein Radio starten.
+        if (radioCard.dataset.swiping === "true") {
+            event.preventDefault();
+            radioCard.dataset.swiping = "false";
+            return;
+        }
         if (radioAudio.paused) {
 
             radioAudio
@@ -5673,7 +5694,71 @@ document.querySelectorAll(".tile-press-group").forEach((tile) => {
 
 const andereGrid =
     document.querySelector(".andere-grid");
+/* =========================================
+   RADIO / HORIZONTALES WISCHEN
+========================================= */
 
+const radioTile = document.querySelector(".tile-radio");
+
+if (radioTile && andereGrid) {
+
+    let startX = 0;
+    let startY = 0;
+    let lastX = 0;
+    let swipeDirection = null;
+
+    radioTile.addEventListener("touchstart", (event) => {
+
+        if (event.touches.length !== 1) return;
+radioTile.dataset.swiping = "false";
+        const touch = event.touches[0];
+
+        startX = touch.clientX;
+        startY = touch.clientY;
+        lastX = startX;
+        swipeDirection = null;
+
+    }, { passive: true });
+
+    radioTile.addEventListener("touchmove", (event) => {
+
+        if (event.touches.length !== 1) return;
+
+        const touch = event.touches[0];
+
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+
+        if (
+            swipeDirection === null &&
+            (Math.abs(dx) > 10 || Math.abs(dy) > 10)
+        ) {
+            swipeDirection =
+                Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        }
+
+        if (swipeDirection !== "x") return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        // Merken, dass es ein Wischen und kein Klick ist.
+        radioTile.dataset.swiping = "true";
+
+        andereGrid.scrollLeft += lastX - touch.clientX;
+        lastX = touch.clientX;
+
+    }, { passive: false });
+
+    radioTile.addEventListener("touchend", () => {
+        swipeDirection = null;
+    }, { passive: true });
+
+    radioTile.addEventListener("touchcancel", () => {
+    swipeDirection = null;
+}, { passive: true });
+
+}
 makeDraggable(andereGrid);
 
 
