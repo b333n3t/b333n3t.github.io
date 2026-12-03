@@ -3429,7 +3429,16 @@ body {
     overflow-y: hidden;
     touch-action: pan-x;
 }
+/* Live: Nicht verlinkte Beiträge */
 
+.tile-press-group .andere-entry:not(a) {
+    cursor: default;
+}
+
+.tile-press-group .andere-entry:not(a):hover .andere-entry-image {
+    transform: none;
+    filter: none;
+}
 </style>
 </style>
 </head>
@@ -3840,26 +3849,22 @@ body {
         <div class="andere-stack">
 
             <!-- Winterthurer Musikfestwochen -->
-            <a
-                class="andere-entry"
-                href="https://musikfestwochen.ch/acts/b3nn3t/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Winterthurer Musikfestwochen öffnen"
-            >
-                <img
-                    class="andere-entry-image"
-                    src="assets/gesehen/reel-winti.avif"
-                    alt="Winterthurer Musikfestwochen"
-                    loading="lazy"
-                    decoding="async"
-                >
+<div class="andere-entry">
 
-                <span class="andere-entry-info">
-                    <strong>Winterthurer Musikfestwochen</strong>
-                    <small>2026 · b3nn3t</small>
-                </span>
-            </a>
+    <img
+        class="andere-entry-image"
+        src="assets/gesehen/reel-winti.avif"
+        alt="Winterthurer Musikfestwochen"
+        loading="lazy"
+        decoding="async"
+    >
+
+    <span class="andere-entry-info">
+        <strong>Winterthurer Musikfestwochen</strong>
+        <small>2026 · b3nn3t</small>
+    </span>
+
+</div>
 
             <!-- Stadtkonzerte -->
             <a
